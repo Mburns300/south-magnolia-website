@@ -396,7 +396,7 @@ const contact=`<div class="wrap">
   <p class="fmsg" role="status" aria-live="polite"></p>
  </form></div>`;
 document.querySelectorAll('[data-contact]').forEach((el,i)=>{el.innerHTML=contact.replace(/name="(\w)"/g,`name="$1" id="f${i}$1"`);});
-const FORM_URL='https://formsubmit.co/ajax/michaelw.97burns@gmail.com';
+const FORM_URL='https://api.web3forms.com/submit',FORM_KEY='e9fa1116-ac73-4d01-a7a8-8c021efca4e7';
 document.querySelectorAll('[data-contact] form').forEach(f=>f.addEventListener('submit',async e=>{
  e.preventDefault();
  const msg=f.querySelector('.fmsg'),btn=f.querySelector('button[type=submit]');
@@ -405,7 +405,7 @@ document.querySelectorAll('[data-contact] form').forEach(f=>f.addEventListener('
  btn.disabled=true;msg.textContent='Sending...';
  try{
   const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
-  const r=await fetch(FORM_URL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,email:em,message:m,_subject:'New inquiry from southmagnoliacompanies.com',_template:'table',_captcha:'false'})});
+  const r=await fetch(FORM_URL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'New inquiry from southmagnoliacompanies.com',from_name:'South Magnolia website',name:n,email:em,message:m,botcheck:''})});
   clearTimeout(tm);
   const d=await r.json().catch(()=>({}));
   if(!r.ok||String(d.success)==='false')throw new Error(d.message||'send failed');
