@@ -176,6 +176,23 @@ details[open] .tog::after{transform:rotate(0)}
 .exnote{margin:22px 0 0;font-size:14px;color:var(--mut);max-width:none}
 .hl-c,.hl-p{font-weight:700;color:var(--au2)}
 @media(max-width:800px){.hero #sky{display:none}.hero .txt{padding-bottom:48px}}
+/* mobile: center layout */
+@media(max-width:800px){
+header .wrap{justify-content:center}header .logo{margin-inline:auto}nav{justify-content:center}
+.hero .txt,.intro .wrap,.svc article,.about .wrap,.focus .wrap,.contact .wrap>div:first-child,.sum .wrap,.exhd,footer .wrap,.exnote,.fine{text-align:center}
+p{margin-inline:auto}.lbl{margin-inline:auto}
+.svc .ic{margin-inline:auto;object-position:center bottom}
+.photo,.about .photo,.sum .photo{margin-inline:auto}
+.facts{justify-content:center}
+.map{margin-inline:auto}
+.contact form>div:has(.btn){display:flex;justify-content:center}.fmsg{text-align:center}
+.exhd{justify-content:center}.back{display:flex;justify-content:center}
+details.tile>summary{text-align:center;padding-top:88px;padding-right:clamp(24px,3.4vw,44px)}
+.tog{right:50%;transform:translateX(50%)}
+.tile .kf{justify-content:center}.tile .kf div{margin-inline:auto}
+.grid4 div{text-align:center}
+footer .wrap>.logo{margin:0 auto}footer nav{justify-content:center}
+}
 </style>
 </head>
 <body>
