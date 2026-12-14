@@ -379,7 +379,21 @@ const contact=`<div class="wrap">
   <p class="fmsg" role="status" aria-live="polite"></p>
  </form></div>`;
 document.querySelectorAll('[data-contact]').forEach((el,i)=>{el.innerHTML=contact.replace(/name="(\w)"/g,`name="$1" id="f${i}$1"`);});
-document.querySelectorAll('[data-contact] form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.fmsg').textContent='Thank you. This preview form is not yet connected, so nothing was sent.';}));
+const FORM_URL='https://formsubmit.co/ajax/michaelw.97burns@gmail.com';
+document.querySelectorAll('[data-contact] form').forEach(f=>f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const msg=f.querySelector('.fmsg'),btn=f.querySelector('button[type=submit]');
+ const n=f.elements.n.value.trim(),em=f.elements.e.value.trim(),m=f.elements.m.value.trim();
+ if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!m){msg.textContent='Please add your name, a valid email, and a short message.';return;}
+ btn.disabled=true;msg.textContent='Sending...';
+ try{
+  const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,email:em,message:m,_subject:'New inquiry from southmagnoliacompanies.com',_template:'table',_captcha:'false'})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||String(d.success)==='false')throw new Error(d.message||'send failed');
+  f.reset();msg.textContent='Thank you. Your message has been sent, and we will be in touch soon.';
+ }catch(err){msg.textContent='Sorry, your message could not be sent. Please try again in a moment.';}
+ finally{btn.disabled=false;}
+}));
 
 const yr=new Date().getFullYear();
 const foot=`<div class="wrap">
