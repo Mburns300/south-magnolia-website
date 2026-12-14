@@ -65,7 +65,7 @@ nav a:hover{color:var(--co)}
 
 /* intro strip */
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.intro p{font-size:19px;margin:0}
+.intro p:not(.lbl){font-size:19px;margin:0}
 @media(max-width:800px){.intro .wrap{grid-template-columns:1fr}}
 
 /* services */
