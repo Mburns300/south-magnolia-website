@@ -404,7 +404,9 @@ document.querySelectorAll('[data-contact] form').forEach(f=>f.addEventListener('
  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!m){msg.textContent='Please add your name, a valid email, and a short message.';return;}
  btn.disabled=true;msg.textContent='Sending...';
  try{
-  const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,email:em,message:m,_subject:'New inquiry from southmagnoliacompanies.com',_template:'table',_captcha:'false'})});
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),15000);
+  const r=await fetch(FORM_URL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,email:em,message:m,_subject:'New inquiry from southmagnoliacompanies.com',_template:'table',_captcha:'false'})});
+  clearTimeout(tm);
   const d=await r.json().catch(()=>({}));
   if(!r.ok||String(d.success)==='false')throw new Error(d.message||'send failed');
   f.reset();msg.textContent='Thank you. Your message has been sent, and we will be in touch soon.';
